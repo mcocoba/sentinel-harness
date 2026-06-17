@@ -1,0 +1,31 @@
+{
+  "name": "sentinel",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:generate": "pnpm --filter @sentinel/db generate",
+    "db:migrate": "pnpm --filter @sentinel/db migrate",
+    "seed": "pnpm --filter @sentinel/db seed",
+    "db:reset": "pnpm --filter @sentinel/db reset",
+    "db:nuke": "docker compose down -v && docker compose up -d --wait && pnpm db:migrate && pnpm seed",
+    "worker": "pnpm --filter @sentinel/agent worker",
+    "trigger": "pnpm --filter @sentinel/agent trigger",
+    "repl": "pnpm --filter @sentinel/agent repl",
+    "capture:dof": "pnpm --filter @sentinel/agent capture:dof",
+    "dev:api": "pnpm --filter @sentinel/api dev",
+    "dev:web": "pnpm --filter @sentinel/web dev",
+    "dev": "NODE_OPTIONS=--max-old-space-size=4096 concurrently -n api,web,worker -c blue,green,yellow \"pnpm dev:api\" \"pnpm dev:web\" \"pnpm worker\"",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.3"
+  }
+}
